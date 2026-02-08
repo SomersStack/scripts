@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Blow.aiff"
+          },
+          {
+            "type": "command",
+            "command": "input=$(cat); project=$(echo \"$input\" | jq -r '.cwd // \"\"' | xargs basename); curl -s -H \"Title: [$project] Question\" -d 'Claude is asking a question' ntfy.sh/random-topic-name-here > /dev/null"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Hero.aiff"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/notify.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Hero.aiff"
+          },
+          {
+            "type": "command",
+            "command": "input=$(cat); project=$(echo \"$input\" | jq -r '.cwd // \"\"' | xargs basename); curl -s -H \"Title: [$project] Claude has finished working\" -d 'Claude is done' ntfy.sh/random-topic-name-here > /dev/null"
+          }
+        ]
+      }
+    ]
+  }
+}
